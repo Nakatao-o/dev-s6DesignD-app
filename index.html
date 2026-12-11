@@ -197,6 +197,86 @@ img{display:block;max-width:100%}
 .lb .nav button{color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 16px;font-weight:700}
 .lb .close{position:absolute;top:12px;right:16px;color:#fff;font-size:15px;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px}
 
+/* cover: 駅をえらぶ */
+.cvfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.cover .other{margin-top:8px;font-size:13px;font-weight:700;color:var(--muted);border:1.5px solid #cdd3d0;border-radius:999px;padding:4px 12px;background:#fff}
+
+/* みんなのおさんぽ */
+.minna{gap:14px}
+.mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mhead h2{font-family:var(--hand);font-weight:600;font-size:26px;margin:0}
+.lead{margin:2px 0 0;font-size:13.5px;color:#444}
+.postbtn,.fbtns .yes{background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;white-space:nowrap}
+.mtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{font-size:12.5px;font-weight:700;border:1.5px solid #cdd3d0;border-radius:999px;padding:3px 12px;background:#fff}
+.seg[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pfilter{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;background:#fff1f3;color:var(--red);border-radius:999px;padding:3px 4px 3px 12px}
+.pfilter button{width:22px;height:22px;border-radius:50%;background:#fff;line-height:1}
+.pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+@media (min-width:820px){ .pgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))} }
+.pcard{position:relative;display:flex;flex-direction:column;background:#f6f8f7;border-radius:18px;overflow:hidden}
+.pcard.hid{opacity:.5}
+.pcard.fresh{box-shadow:0 0 0 3px var(--red)}
+.pimg{aspect-ratio:4/3;background:#e9edeb;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.badges{position:absolute;left:8px;top:8px;right:8px;display:flex;gap:4px;flex-wrap:wrap;pointer-events:none}
+.badge{font-size:11px;font-weight:700;background:rgba(255,255,255,.92);border-radius:999px;padding:1px 8px}
+.badge.pick{background:var(--red);color:#fff}
+.pbody{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px}
+.ptitle{font-family:var(--hand);font-weight:600;font-size:16px;line-height:1.35;word-break:break-all}
+.pmeta{font-size:11.5px;color:var(--muted)}
+.pmeta button{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.pacts{display:flex;align-items:center;gap:8px;margin-top:6px}
+.plike{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border:1.5px solid #cdd3d0;border-radius:999px;padding:3px 11px;background:#fff;font-variant-numeric:tabular-nums}
+.plike[aria-pressed="true"]{border-color:var(--orange);color:#b25a10;background:#fff4e8}
+.pfav{margin-left:auto;font-size:21px;line-height:1;width:34px;height:34px;border-radius:50%;color:#9aa19e}
+.pfav[aria-pressed="true"]{color:#e0a400}
+.mine-del{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.mguide{font-size:12px;color:var(--muted);margin:0}
+.mslot{display:contents}
+.staffbar{border:1.5px dashed var(--slate);border-radius:14px;padding:8px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#f3f5f8}
+.staffbar b{color:var(--slate)}
+.sacts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sbtn{font-size:12px;font-weight:700;border:1.5px solid var(--slate);color:var(--slate);border-radius:999px;padding:2px 10px;background:#fff}
+.sbtn[aria-pressed="true"]{background:var(--slate);color:#fff}
+.favgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.favgrid button{display:block;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#e9edeb}
+.favgrid img{width:100%;height:100%;object-fit:cover}
+.endleaf h2.sm{font-size:22px;margin-top:10px}
+
+/* 投稿フォーム・駅えらび（下からのシート） */
+.sheet{position:fixed;inset:0;background:rgba(20,22,21,.55);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sheet[hidden]{display:none}
+.sheet .card{background:#fff;width:min(520px,100%);max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px 22px;display:flex;flex-direction:column;gap:12px}
+@media (min-width:620px){ .sheet{align-items:center} .sheet .card{border-radius:20px} }
+.sheet h2{font-family:var(--hand);font-weight:600;font-size:22px;margin:0}
+.drop{position:relative;aspect-ratio:4/3;max-height:42vh;border:2px dashed #cdd3d0;border-radius:16px;display:grid;place-items:center;overflow:hidden;background:#f6f8f7;color:var(--muted);font-weight:700;cursor:pointer;text-align:center;padding:10px}
+.drop:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop img[hidden]{display:none}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop .chg{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:12px}
+.frow{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:460px){ .frow{grid-template-columns:auto 1fr} }
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;min-width:0}
+.fh{display:flex;align-items:baseline}
+.count{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:auto;font-variant-numeric:tabular-nums}
+.fld input,.fld select{font:inherit;font-weight:400;font-size:16px;border:1.5px solid #cdd3d0;border-radius:12px;padding:8px 10px;background:#fff;color:var(--ink);min-width:0;width:100%}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;background:#fff8e8;border-radius:12px;padding:8px 10px;cursor:pointer}
+.check input{margin:3px 0 0;width:18px;height:18px;flex:0 0 auto}
+.ferr{color:var(--red);font-size:13px;font-weight:700;margin:0}
+.ferr:empty{display:none}
+.fbtns{display:flex;gap:8px;justify-content:flex-end}
+.fbtns .no{padding:9px 16px;font-weight:700;border-radius:999px;border:1.5px solid #cdd3d0}
+.fbtns .yes[disabled]{opacity:.45;cursor:default}
+.stlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stlist li{border:1.5px solid var(--rule);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stlist li.here{border-color:var(--red);background:#fff1f3}
+.stlist b{font-family:var(--hand);font-size:18px}
+.stlist small{color:var(--muted);font-size:12px;display:block}
+.stlist .soon{font-size:12px;font-weight:700;color:var(--muted)}
+.stlist .open2{background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+
 @media (max-width:520px){
   .app{padding-top:8px}
   .book{padding-left:8px}
@@ -204,6 +284,16 @@ img{display:block;max-width:100%}
   .tab{font-size:12.5px;padding:10px 5px;min-height:66px}
   .leaf{padding:18px 16px 24px}
   .foot{padding-right:42px;padding-left:8px}
+}
+/* タブが9つになったので、背の低い画面ではつめて全部見えるようにする */
+@media (max-height:900px){
+  .tabs{gap:4px;padding-top:14px}
+  .tab{padding:7px 5px;gap:4px;min-height:0}
+  .tab:nth-child(2){margin-top:0}
+}
+@media (max-height:800px){
+  .tab svg{display:none}
+  .tab{font-size:12px;padding:6px 4px;letter-spacing:.02em}
 }
 </style>
 </head>
@@ -226,6 +316,28 @@ img{display:block;max-width:100%}
   <div class="cap" id="lbCap"></div>
   <div class="cnt" id="lbCnt"></div>
   <div class="nav"><button id="lbPrev">‹</button><button id="lbNext">›</button></div>
+</div>
+<div class="sheet" id="postSheet" hidden role="dialog" aria-modal="true" aria-labelledby="postHead">
+  <form class="card" id="postForm" novalidate>
+    <h2 id="postHead">おさんぽの写真をのせる</h2>
+    <label class="drop"><span id="fDropTxt">タップして写真をえらぶ</span><img id="fPrev" alt="えらんだ写真" hidden><span class="chg" id="fChg" hidden>写真をかえる</span><input type="file" id="fFile" accept="image/*"></label>
+    <label class="fld"><span class="fh">タイトル<span class="count" id="fCount">0/20</span></span><input type="text" id="fTitle" maxlength="20" placeholder="例：夕方の高洲公園" autocomplete="off"></label>
+    <div class="frow">
+      <label class="fld">撮った日<input type="date" id="fDate"></label>
+      <label class="fld">場所（えらばなくてもOK）<select id="fPlace"></select></label>
+    </div>
+    <label class="check"><input type="checkbox" id="fOk"><span>人の顔・表札・車のナンバーが写っていない写真です</span></label>
+    <p class="ferr" id="fErr" role="alert"></p>
+    <div class="fbtns"><button type="button" class="no" id="fCancel">やめる</button><button type="submit" class="yes" id="fSubmit">のせる</button></div>
+  </form>
+</div>
+<div class="sheet" id="stSheet" hidden role="dialog" aria-modal="true" aria-labelledby="stHead">
+  <div class="card">
+    <h2 id="stHead">駅をえらぶ</h2>
+    <p class="lead">千葉市内の団地のまわりを、駅ごとのマップにしていく想定です。</p>
+    <ul class="stlist" id="stList"></ul>
+    <div class="fbtns"><button type="button" class="no" id="stClose">とじる</button></div>
+  </div>
 </div>
 
 <script>
@@ -366,9 +478,58 @@ const SPREADS=[
   {id:"park",tab:"公園",tabCat:"park",left:["sports","inagishi"],right:["takasu"]},
   {id:"other",tab:"その他",tabCat:"town",left:["pia","river","kojima","aeon"],right:["inahama","dai4","dai3"],compact:true},
   {id:"support",tab:"支援・行事",tabCat:"danchi"},
+  {id:"minna",tab:"みんな",tabCat:"park"},
   {id:"end",tab:null}
 ];
 const pageOf=id=>SPREADS.findIndex(s=>(s.left||[]).concat(s.right||[]).includes(id));
+const STATIONS=[
+  {name:"稲毛海岸駅",sub:"高洲・稲毛海岸の団地4つ（A〜D）",here:true},
+  {name:"ほかの駅",sub:"団地のある駅ごとにマップを追加していく想定",soon:true}
+];
+
+// ---------- みんなのおさんぽ（写真の投稿・いいね・お気に入り） ----------
+// 循環：散歩した人が写真をのせる → いいねが集まる → 運営（市・委託先）が採用 → 次の冊子とWebに反映 → また散歩
+// いまは端末の中（localStorage）だけに保存するプロトタイプ。本番は Store の load/save/reset をサーバー（Firebase・Supabase など）向けに差し替える
+const STAFF=new URLSearchParams(location.search).has("staff"); // URLに ?staff をつけると運営モード（採用・非表示の操作）
+const SEED_POSTS=[
+  {id:"seed1",src:"img/c2.jpg",title:"色づいた並木道",date:"2026-11-22",place:"C",likes:14,picked:true},
+  {id:"seed2",src:"img/p3.jpg",title:"ひろい芝生でひとやすみ",date:"2026-11-22",place:"takasu",likes:9},
+  {id:"seed3",src:"img/r1.jpg",title:"団地のあいだの川",date:"2026-11-23",place:"river",likes:6},
+  {id:"seed4",src:"img/c3.jpg",title:"木かげのすべり台",date:"2026-11-29",place:"C",likes:11},
+  {id:"seed5",src:"img/k1.jpg",title:"こじま通りのイチョウ",date:"2026-11-30",place:"kojima",likes:8},
+  {id:"seed6",src:"img/d2.jpg",title:"団地の中の小さな公園",date:"2026-12-06",place:"D",likes:4},
+  {id:"seed7",src:"img/s3.jpg",title:"黄色い葉っぱをひろった",date:"2026-12-06",place:"sports",likes:3}
+].map(p=>Object.assign({liked:false,fav:false,picked:false,hidden:false,mine:false,sample:true,at:0},p));
+const Store={
+  key:"danchi-osanpo-posts-v1",
+  load(){try{const s=JSON.parse(localStorage.getItem(this.key)||"null");if(Array.isArray(s))return s.filter(p=>p&&p.id&&p.src&&p.title)}catch(e){}return SEED_POSTS.map(p=>({...p}))},
+  save(list){try{localStorage.setItem(this.key,JSON.stringify(list));return true}catch(e){return false}},
+  reset(){try{localStorage.removeItem(this.key)}catch(e){}}
+};
+let posts=Store.load();
+let mSort="new", mFav=false, mPick=false, mPlace=null, mFresh=null;
+const findPost=id=>posts.find(p=>p.id===id);
+const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const fmtDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?`${+m[1]}年${+m[2]}月${+m[3]}日`:""};
+const thumb=on=>`<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4Zm2.2 11h8a2 2 0 0 0 2-1.6l1.3-6.6A2 2 0 0 0 18.5 10H14l.8-4.2a1.9 1.9 0 0 0-3.4-1.5L9.2 10v11Z" fill="${on?"currentColor":"none"}" fill-opacity="${on?".25":"0"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const CAM=`<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+const placeCount=id=>posts.filter(p=>p.place===id&&!p.hidden).length;
+function visiblePosts(){
+  let a=posts.filter(p=>STAFF||!p.hidden);
+  if(mPlace) a=a.filter(p=>p.place===mPlace);
+  if(mFav) a=a.filter(p=>p.fav);
+  if(mPick) a=a.filter(p=>p.picked);
+  const byNew=(x,y)=>y.date.localeCompare(x.date)||(y.at-x.at);
+  return a.sort(mSort==="like"?(x,y)=>(y.likes-x.likes)||byNew(x,y):byNew);
+}
+// 変更して保存。容量オーバーなどで保存できなければ元にもどす
+function change(fn){
+  const prev=posts.map(p=>({...p}));
+  fn();
+  if(!Store.save(posts)){posts=prev;alert("この端末に保存できる量がいっぱいです。自分の投稿をけしてから、もう一度ためしてください。");return false}
+  afterChange(); return true;
+}
+function afterChange(){renderMinna();renderEnd();refreshPlaceCounts()}
 
 let likes=[];
 try{likes=JSON.parse(localStorage.getItem("danchi-osanpo-likes")||"[]")}catch(e){}
@@ -427,6 +588,7 @@ function placeHTML(id){
       <button class="act" data-tomap="${id}">${pinSVG(c,11)} 地図で見る</button>
       <button class="act" data-like="${id}" aria-pressed="${liked}">${liked?"♥":"♡"} 気になる</button>
       ${hasMore&&!open?`<button class="act" data-more="${id}" aria-expanded="false" aria-controls="more-${id}">くわしく・出典</button>`:""}
+      <span class="mslot" data-minna-slot="${id}"></span>
     </div>`;
   if(hasMore){
     h+=`<div class="more" id="more-${id}"${open?"":" hidden"}>${p.info?`<dl>${p.info.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}
@@ -520,23 +682,64 @@ function drawLegend(){
   box.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{layers[b.dataset.layer]=layers[b.dataset.layer]?0:1;drawLegend();drawMapPins()});
 }
 function coverHTML(){
-  return `<div class="cover" id="coverOpen" role="button" tabindex="0" aria-label="ひらく">
+  // 表紙のどこを押してもひらける（マウス用）。キーボード・読み上げでは「ひらく」「ほかの駅」の2つのボタンを使う
+  return `<div class="cover" id="cover">
     <h1><span>団地</span><span>おさ<svg class="walker" viewBox="0 0 40 40" aria-hidden="true"><circle cx="21" cy="7" r="4.5" fill="none" stroke="var(--red)" stroke-width="2.6"/><path d="M20 13 L17 25 L11 35 M17 25 L25 34 M19 16 L11 21 M20 16 L28 20" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ぽ</span><span>マップ</span></h1>
-    <div><p class="place">稲毛海岸駅のまわり</p><span class="open">ひらく ›</span></div></div>`;
+    <div class="cvfoot"><div><p class="place">稲毛海岸駅のまわり</p><button class="other" id="stationBtn">ほかの駅の団地マップ ›</button></div><button class="open" id="coverOpen">ひらく ›</button></div></div>`;
 }
 function endHTML(){
   const items=likes.filter(id=>P[id]);
+  const favs=posts.filter(p=>p.fav&&(STAFF||!p.hidden));
   return `<div class="leaves"><div class="leaf endleaf">
     <h2>気になった場所</h2>
     ${items.length?`<ul class="liked">${items.map(id=>`<li><button data-goplace="${id}">${P[id].photos?`<img src="${img(P[id].photos[0])}" alt="">`:`<span class="noimg">${bldg(COL[P[id].cat])}</span>`}<span><small style="color:var(--muted);font-size:12px">${CATNAME[P[id].cat]}${P[id].letter?" "+P[id].letter:""}</small><br><b>${esc(P[id].name)}</b></span></button></li>`).join("")}</ul>`
       :`<p class="empty">♡をつけた場所がここに並びます。</p>`}
+    <h2 class="sm">お気に入りの写真</h2>
+    ${favs.length?`<ul class="favgrid">${favs.map((p,i)=>`<li><button data-favview="${i}" aria-label="${esc(p.title)}を大きく見る"><img src="${esc(p.src)}" alt="" loading="lazy"></button></li>`).join("")}</ul>`
+      :`<p class="empty">「みんなのおさんぽ」で☆をつけた写真がここに並びます。</p>`}
     <p class="credit">千葉工業大学 情報デザイン応用論及び演習 D班</p>
   </div></div>`;
+}
+function postCard(p){
+  const pl=p.place&&P[p.place];
+  return `<li class="pcard${p.hidden?" hid":""}${mFresh===p.id?" fresh":""}">
+    <button class="pimg" data-pview="${p.id}" aria-label="${esc(p.title)}を大きく見る"><img src="${esc(p.src)}" alt="" loading="lazy"></button>
+    <div class="badges">${p.picked?`<span class="badge pick">冊子に採用</span>`:""}${p.mine?`<span class="badge">あなたの投稿</span>`:""}${p.sample?`<span class="badge">サンプル</span>`:""}${p.hidden?`<span class="badge">非表示中</span>`:""}</div>
+    <div class="pbody"><b class="ptitle">${esc(p.title)}</b>
+      <span class="pmeta">${fmtDate(p.date)}${pl?` ・ <button data-goplace="${p.place}">${esc(pl.name)}</button>`:""}</span>
+      <div class="pacts">
+        <button class="plike" data-plike="${p.id}" aria-pressed="${!!p.liked}" aria-label="いいね（${p.likes}件）">${thumb(p.liked)}${p.likes}</button>
+        ${p.mine?`<button class="mine-del" data-pdel="${p.id}">けす</button>`:""}
+        <button class="pfav" data-pfav="${p.id}" aria-pressed="${!!p.fav}" aria-label="お気に入り">${p.fav?"★":"☆"}</button>
+      </div>
+      ${STAFF?`<div class="sacts"><button class="sbtn" data-ppick="${p.id}" aria-pressed="${!!p.picked}">${p.picked?"採用ずみ":"冊子に採用"}</button><button class="sbtn" data-phide="${p.id}" aria-pressed="${!!p.hidden}">${p.hidden?"表示にもどす":"非表示にする"}</button></div>`:""}
+    </div></li>`;
+}
+function minnaHTML(){
+  const a=visiblePosts(), pn=mPlace&&P[mPlace]?P[mPlace].name:"";
+  let h=`<div class="leaves"><div class="leaf minna">
+    <div class="mhead"><div><h2>みんなのおさんぽ</h2><p class="lead">マップを持って歩いた人の写真です。いいねが多い写真は、次の冊子にのるかもしれません。</p></div>
+      <button class="postbtn" id="postOpen">＋ 写真をのせる</button></div>`;
+  if(STAFF){
+    const n=posts.length,pk=posts.filter(p=>p.picked).length,hd=posts.filter(p=>p.hidden).length;
+    h+=`<div class="staffbar"><b>運営モード</b><span>投稿 ${n}件・採用 ${pk}件・非表示 ${hd}件</span><button class="sbtn" id="demoReset">デモ用に最初の状態へもどす</button></div>`;
+  }
+  h+=`<div class="mtools" role="group" aria-label="ならびかえ・しぼりこみ">
+      <button class="seg" data-msort="new" aria-pressed="${mSort==="new"}">新しい順</button>
+      <button class="seg" data-msort="like" aria-pressed="${mSort==="like"}">いいね順</button>
+      <button class="seg" data-mfav aria-pressed="${mFav}">★ お気に入り</button>
+      ${STAFF?`<button class="seg" data-mpick aria-pressed="${mPick}">採用だけ</button>`:""}
+      ${pn?`<span class="pfilter">${esc(pn)}の写真<button data-mplace aria-label="場所のしぼりこみをはずす">×</button></span>`:""}</div>`;
+  h+=a.length?`<ul class="pgrid">${a.map(postCard).join("")}</ul>`
+    :`<p class="empty">${mFav?"☆をつけた写真がここに並びます。":mPick?"採用した写真はまだありません。":pn?"この場所の写真はまだありません。最初の1枚をのせてみませんか？":"まだ写真がありません。"}</p>`;
+  h+=`<p class="mguide">のせた写真は運営（千葉市を想定）が確認し、一部を次の冊子とこのページで紹介します。人の顔・表札・車のナンバーが写った写真は掲載しません。</p>`;
+  return h+`</div></div>`;
 }
 function spreadHTML(s){
   if(s.id==="cover") return coverHTML();
   if(s.id==="map") return mapHTML();
   if(s.id==="end") return endHTML();
+  if(s.id==="minna") return minnaHTML();
   if(s.id==="support") return supportHTML();
   const leaf=ids=>`<div class="leaf${s.compact?" compact":""}">${ids.map(id=>placeHTML(id)).join("")}</div>`;
   return `<div class="leaves two">${leaf(s.left)}${leaf(s.right)}</div>`;
@@ -548,16 +751,24 @@ function build(){
   $("#tabs").innerHTML=SPREADS.map((s,i)=>s.tab?`<button class="tab" data-go="${i}">${pinSVG(COL[s.tabCat],12)}${s.tab}</button>`:"").join("");
   $("#dots").innerHTML=SPREADS.map(()=>"<span></span>").join("");
   bind();
-  drawLegend(); drawMapPins(); showPop(); applyZoom(); renderRoutes(); drawRoute(false); updateLikeCount();
+  drawLegend(); drawMapPins(); showPop(); applyZoom(); renderRoutes(); drawRoute(false); updateLikeCount(); refreshPlaceCounts();
 }
 function bind(){
   $("#tabs").querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(+t.dataset.go));
-  const co=$("#coverOpen"); co.onclick=()=>go(1); co.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(1)}};
-  document.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>openLB(b.dataset.lb,+b.dataset.i));
+  $("#cover").onclick=e=>{if(!e.target.closest("#stationBtn"))go(1)};
+  $("#stationBtn").onclick=openStations;
+  document.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>{const p=P[b.dataset.lb];openLB(p.photos.map(k=>({src:img(k),cap:p.name})),+b.dataset.i)});
   document.querySelectorAll("[data-tomap]").forEach(b=>b.onclick=()=>{mapSel=b.dataset.tomap;layers[P[mapSel].cat]=1;drawLegend();drawMapPins();showPop();go(1)});
   document.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>toggleLike(b.dataset.like));
   document.querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>{const m=$("#more-"+b.dataset.more);m.hidden=!m.hidden;b.setAttribute("aria-expanded",!m.hidden)});
-  document.querySelectorAll("[data-goplace]").forEach(b=>b.onclick=()=>goPlace(b.dataset.goplace));
+  $("#sp-end").onclick=onEndClick;
+  $("#sp-minna").onclick=onMinnaClick;
+  // 場所ページの「みんなの写真」ボタン（投稿数で中身が変わるので委譲で受ける）
+  $("#pages").addEventListener("click",e=>{
+    const b=e.target.closest("[data-minna],[data-minnapost]"); if(!b) return;
+    if(b.dataset.minna){mPlace=b.dataset.minna;mFav=false;mPick=false;openMinna()}
+    else openPost(b.dataset.minnapost);
+  });
   const zi=$("#zin"),zo=$("#zout");
   if(zi){zi.onclick=()=>{mapZoom=Math.min(2.2,mapZoom+.4);applyZoom()};zo.onclick=()=>{mapZoom=Math.max(1,mapZoom-.4);applyZoom()}}
 }
@@ -565,10 +776,103 @@ function applyZoom(){const m=$("#map");if(m)m.style.width=(mapZoom*100)+"%"}
 function toggleLike(id){
   likes=likes.includes(id)?likes.filter(x=>x!==id):likes.concat(id); saveLikes();
   document.querySelectorAll(`[data-like="${id}"]`).forEach(b=>{const on=likes.includes(id);b.setAttribute("aria-pressed",on);b.innerHTML=(on?"♥":"♡")+" 気になる"});
-  $("#sp-end").innerHTML=endHTML();
-  document.querySelectorAll("#sp-end [data-goplace]").forEach(b=>b.onclick=()=>goPlace(b.dataset.goplace));
+  renderEnd();
   updateLikeCount();
 }
+function renderEnd(){$("#sp-end").innerHTML=endHTML()}
+function onEndClick(e){
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.goplace) goPlace(b.dataset.goplace);
+  else if(b.dataset.favview){const favs=posts.filter(p=>p.fav&&(STAFF||!p.hidden));openLB(favs.map(lbItem),+b.dataset.favview)}
+}
+
+// ---------- みんなのおさんぽ：表示と操作 ----------
+const minnaIndex=()=>SPREADS.findIndex(s=>s.id==="minna");
+function renderMinna(){const sp=$("#sp-minna");if(!sp)return;const y=sp.scrollTop;sp.innerHTML=minnaHTML();sp.scrollTop=y}
+function openMinna(){renderMinna();go(minnaIndex());$("#sp-minna").scrollTop=0}
+function refreshPlaceCounts(){
+  document.querySelectorAll("[data-minna-slot]").forEach(s=>{
+    const id=s.dataset.minnaSlot,n=placeCount(id);
+    s.innerHTML=n?`<button class="act" data-minna="${id}">${CAM} みんなの写真 ${n}</button>`:`<button class="act" data-minnapost="${id}">${CAM} 写真をのせる</button>`;
+  });
+}
+const lbItem=p=>({src:p.src,cap:p.title,sub:fmtDate(p.date)+(p.place&&P[p.place]?" ・ "+P[p.place].name:"")});
+function onMinnaClick(e){
+  const b=e.target.closest("button"); if(!b) return;
+  const d=b.dataset;
+  if(d.msort){mSort=d.msort;renderMinna()}
+  else if("mfav" in d){mFav=!mFav;renderMinna()}
+  else if("mpick" in d){mPick=!mPick;renderMinna()}
+  else if("mplace" in d){mPlace=null;renderMinna()}
+  else if(b.id==="postOpen") openPost(mPlace);
+  else if(d.pview){const a=visiblePosts();openLB(a.map(lbItem),Math.max(0,a.findIndex(p=>p.id===d.pview)))}
+  else if(d.plike) change(()=>{const p=findPost(d.plike);if(!p)return;p.liked=!p.liked;p.likes=Math.max(0,p.likes+(p.liked?1:-1))});
+  else if(d.pfav) change(()=>{const p=findPost(d.pfav);if(p)p.fav=!p.fav});
+  else if(d.ppick) change(()=>{const p=findPost(d.ppick);if(p)p.picked=!p.picked});
+  else if(d.phide) change(()=>{const p=findPost(d.phide);if(p)p.hidden=!p.hidden});
+  else if(d.pdel){if(confirm("この写真をけしますか？もとにはもどせません。"))change(()=>{posts=posts.filter(p=>p.id!==d.pdel)})}
+  else if(d.goplace) goPlace(d.goplace);
+  else if(b.id==="demoReset"){if(confirm("投稿・いいね・お気に入り・採用を、最初のサンプルの状態にもどします。よろしいですか？")){Store.reset();posts=Store.load();mFresh=null;afterChange()}}
+}
+
+// 投稿フォーム
+let fPhoto=null, sheetReturn=null;
+function openSheet(id){sheetReturn=document.activeElement;$(id).hidden=false}
+function closeSheet(id){$(id).hidden=true;if(sheetReturn&&sheetReturn.isConnected)sheetReturn.focus();sheetReturn=null}
+function openPost(place){
+  fPhoto=null; $("#postForm").reset();
+  $("#fPrev").hidden=true; $("#fPrev").removeAttribute("src"); $("#fChg").hidden=true; $("#fDropTxt").hidden=false;
+  $("#fDropTxt").textContent="タップして写真をえらぶ"; $("#fErr").textContent=""; $("#fCount").textContent="0/20";
+  $("#fDate").value=todayStr(); $("#fDate").max=todayStr();
+  $("#fPlace").value=place&&P[place]?place:"";
+  $("#fSubmit").disabled=false; $("#fSubmit").textContent="のせる";
+  openSheet("#postSheet"); $("#fFile").focus();
+}
+// 写真は端末の中で縮小してから保存（長い辺1000px・JPEG）。描き直すので撮影場所などの位置情報（EXIF）も消える
+function shrinkPhoto(file){
+  return new Promise((res,rej)=>{
+    const u=URL.createObjectURL(file), im=new Image();
+    im.onload=()=>{const s=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");
+      c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.78))};
+    im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("load"))};
+    im.src=u;
+  });
+}
+function fillPlaceSelect(){
+  $("#fPlace").innerHTML=`<option value="">えらばない</option>`+Object.keys(COL).map(c=>`<optgroup label="${CATNAME[c]}">${Object.entries(P).filter(([,p])=>p.cat===c).map(([id,p])=>`<option value="${id}">${p.letter?p.letter+" ":""}${esc(p.name)}</option>`).join("")}</optgroup>`).join("");
+}
+$("#fFile").addEventListener("change",async()=>{
+  const f=$("#fFile").files[0]; $("#fErr").textContent=""; if(!f) return;
+  $("#fDropTxt").textContent="読みこみ中…";
+  try{fPhoto=await shrinkPhoto(f);$("#fPrev").src=fPhoto;$("#fPrev").hidden=false;$("#fChg").hidden=false;$("#fDropTxt").hidden=true}
+  catch(err){fPhoto=null;$("#fPrev").hidden=true;$("#fChg").hidden=true;$("#fDropTxt").hidden=false;$("#fDropTxt").textContent="タップして写真をえらぶ";$("#fErr").textContent="この写真は読みこめませんでした。別の写真をえらんでください。"}
+});
+$("#fTitle").addEventListener("input",()=>{$("#fCount").textContent=`${$("#fTitle").value.length}/20`});
+$("#fCancel").onclick=()=>closeSheet("#postSheet");
+$("#postSheet").addEventListener("click",e=>{if(e.target.id==="postSheet")closeSheet("#postSheet")});
+$("#postForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const t=$("#fTitle").value.trim(), d=$("#fDate").value;
+  const err=!fPhoto?"写真をえらんでください。":!t?"タイトルを入れてください。":!fmtDate(d)?"撮った日を入れてください。":d>todayStr()?"未来の日付はえらべません。":!$("#fOk").checked?"写っているものを確認して、チェックを入れてください。":"";
+  if(err){$("#fErr").textContent=err;return}
+  const post={id:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),src:fPhoto,title:t.slice(0,20),date:d,place:P[$("#fPlace").value]?$("#fPlace").value:"",
+    likes:0,liked:false,fav:false,picked:false,hidden:false,mine:true,sample:false,at:Date.now()};
+  $("#fSubmit").disabled=true;
+  if(!change(()=>{posts.unshift(post)})){$("#fSubmit").disabled=false;return}
+  mFresh=post.id; mSort="new"; mFav=false; mPick=false; if(mPlace&&mPlace!==post.place) mPlace=null;
+  closeSheet("#postSheet"); openMinna();
+});
+
+// 駅えらび（いまは稲毛海岸駅だけ。ほかの駅は準備中）
+function openStations(){
+  $("#stList").innerHTML=STATIONS.map(s=>`<li class="${s.here?"here":""}"><span><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></span>
+    ${s.here?`<button class="open2" data-stgo>このマップ ›</button>`:`<span class="soon">準備中</span>`}</li>`).join("");
+  openSheet("#stSheet");
+  const g=$("#stList [data-stgo]"); g.onclick=()=>{closeSheet("#stSheet");go(1)}; g.focus();
+}
+$("#stClose").onclick=()=>closeSheet("#stSheet");
+$("#stSheet").addEventListener("click",e=>{if(e.target.id==="stSheet")closeSheet("#stSheet")});
 function updateLikeCount(){$("#likeCount").textContent=likes.length?`♥ ${likes.length}`:""}
 function goPlace(id){
   const i=pageOf(id); go(i);
@@ -589,7 +893,8 @@ $("#prev").onclick=()=>go(cur-1);
 $("#next").onclick=()=>go(cur+1);
 document.addEventListener("keydown",e=>{
   if(!$("#lb").hidden){ if(e.key==="Escape")closeLB(); if(e.key==="ArrowRight")stepLB(1); if(e.key==="ArrowLeft")stepLB(-1); return; }
-  if(e.target.closest&&e.target.closest("input,textarea"))return;
+  for(const id of ["#postSheet","#stSheet"]){ if(!$(id).hidden){ if(e.key==="Escape")closeSheet(id); return; } }
+  if(e.target.closest&&e.target.closest("input,textarea,select"))return;
   if(e.key==="ArrowRight")go(cur+1); if(e.key==="ArrowLeft")go(cur-1);
 });
 // swipe to turn pages (not on the map, which scrolls)
@@ -598,16 +903,18 @@ $("#pages").addEventListener("touchstart",e=>{st=!e.target.closest(".mapscroll")
 $("#pages").addEventListener("touchend",e=>{if(!st)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<45)go(cur+(dx<0?1:-1))},{passive:true});
 
 // lightbox
-let lbId=null,lbI=0;
-function openLB(id,i){lbId=id;lbI=i;$("#lb").hidden=false;renderLB();$("#lbClose").focus()}
-function renderLB(){const p=P[lbId];$("#lbImg").src=img(p.photos[lbI]);$("#lbImg").alt=p.name;$("#lbCap").textContent=p.name;$("#lbCnt").textContent=`${lbI+1} / ${p.photos.length}`;
-  $("#lbPrev").disabled=p.photos.length<2;$("#lbNext").disabled=p.photos.length<2}
-function stepLB(d){const n=P[lbId].photos.length;lbI=(lbI+d+n)%n;renderLB()}
-function closeLB(){$("#lb").hidden=true}
+// 写真を大きく見る。list は [{src, cap, sub?}]（場所の写真・みんなの写真の両方で使う）
+let lbList=[],lbI=0,lbReturn=null;
+function openLB(list,i){if(!list.length)return;lbList=list;lbI=i;lbReturn=document.activeElement;$("#lb").hidden=false;renderLB();$("#lbClose").focus()}
+function renderLB(){const it=lbList[lbI],n=lbList.length;$("#lbImg").src=it.src;$("#lbImg").alt=it.cap;$("#lbCap").textContent=it.cap;$("#lbCnt").textContent=(it.sub?it.sub+" ・ ":"")+`${lbI+1} / ${n}`;
+  $("#lbPrev").disabled=n<2;$("#lbNext").disabled=n<2}
+function stepLB(d){const n=lbList.length;lbI=(lbI+d+n)%n;renderLB()}
+function closeLB(){$("#lb").hidden=true;if(lbReturn&&lbReturn.isConnected)lbReturn.focus();lbReturn=null}
 $("#lbClose").onclick=closeLB; $("#lbPrev").onclick=()=>stepLB(-1); $("#lbNext").onclick=()=>stepLB(1);
 $("#lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLB()});
 
 build();
+fillPlaceSelect();
 const start=()=>{const h=location.hash.slice(1);const i=SPREADS.findIndex(s=>s.id===h);go(i>=0?i:0,true)};
 window.addEventListener("hashchange",()=>{const i=SPREADS.findIndex(s=>s.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i,true)});
 start();
