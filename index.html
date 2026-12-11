@@ -249,6 +249,7 @@ img{display:block;max-width:100%}
 .sheet[hidden]{display:none}
 .sheet .card{background:#fff;width:min(520px,100%);max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px 22px;display:flex;flex-direction:column;gap:12px}
 @media (min-width:620px){ .sheet{align-items:center} .sheet .card{border-radius:20px} }
+.sheet h2:focus{outline:none}
 .sheet h2{font-family:var(--hand);font-weight:600;font-size:22px;margin:0}
 .drop{position:relative;aspect-ratio:4/3;max-height:42vh;border:2px dashed #cdd3d0;border-radius:16px;display:grid;place-items:center;overflow:hidden;background:#f6f8f7;color:var(--muted);font-weight:700;cursor:pointer;text-align:center;padding:10px}
 .drop:focus-within{outline:3px solid var(--blue);outline-offset:2px}
@@ -276,6 +277,37 @@ img{display:block;max-width:100%}
 .stlist small{color:var(--muted);font-size:12px;display:block}
 .stlist .soon{font-size:12px;font-weight:700;color:var(--muted)}
 .stlist .open2{background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+
+/* 住まいをくらべる */
+.footr{display:flex;align-items:center;gap:8px}
+.cmpbtn{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.7);white-space:nowrap}
+.cmpbtn.on{background:var(--ink);color:#fff}
+.sheet .card.wide{width:min(820px,100%)}
+.cmpsel{display:flex;flex-direction:column;gap:6px}
+.cmpsel .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cmpsel .gl{font-size:12px;font-weight:700;color:var(--muted);min-width:5.5em}
+.cmpscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.cmptbl{border-collapse:separate;border-spacing:0;font-size:13px}
+.cmptbl th,.cmptbl td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.cmptbl th[scope="row"]{font-size:12px;color:var(--muted);font-weight:700;position:sticky;left:0;background:#fff;z-index:1}
+.cmptbl td{width:170px;min-width:170px;max-width:170px}
+.cmptbl thead td{border-bottom:2px solid var(--ink)}
+.cmphead{display:flex;flex-direction:column;gap:4px}
+.cmphead img,.cmphead .noimg{width:100%;height:84px;object-fit:cover;border-radius:12px;background:#e8ecef;display:grid;place-items:center}
+.cmphead small{font-size:11.5px;font-weight:700}
+.cmphead b{font-family:var(--hand);font-size:16px;line-height:1.3}
+.cmphead .rm{align-self:flex-start;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.cmptbl th[scope="row"]{width:7em;min-width:7em}
+@media (max-width:520px){ .cmptbl th[scope="row"]{width:5.2em;min-width:5.2em;font-size:11px} }
+.cmptbl .memo{display:block;font-size:11px;color:var(--orange)}
+.cmptbl .none{color:#aab3af}
+.cmpgo{font-size:12.5px;font-weight:700;border:1.5px solid #cdd3d0;border-radius:999px;padding:3px 10px;background:#fff}
+.cmpnote{font-size:11.5px;color:var(--muted);margin:0}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap}
+.toast[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:400px){ .dots{display:none} }
+@media (max-width:520px){ .cmptbl{font-size:12px} .cmptbl td{width:122px;min-width:122px;max-width:122px} .cmptbl th,.cmptbl td{padding:7px 6px} .cmphead img,.cmphead .noimg{height:64px} .cmphead b{font-size:14px} }
 
 @media (max-width:520px){
   .app{padding-top:8px}
@@ -306,7 +338,7 @@ img{display:block;max-width:100%}
   <div class="foot">
     <button class="turn" id="prev" aria-label="前のページ">‹ まえ</button>
     <div class="dots" id="dots" aria-hidden="true"></div>
-    <span class="likes" id="likeCount" aria-live="polite"></span>
+    <div class="footr"><button class="cmpbtn" id="cmpBtn" aria-label="住まいをくらべる"></button><span class="likes" id="likeCount" aria-live="polite"></span></div>
     <button class="turn" id="next" aria-label="次のページ">つぎ ›</button>
   </div>
 </div>
@@ -339,6 +371,16 @@ img{display:block;max-width:100%}
     <div class="fbtns"><button type="button" class="no" id="stClose">とじる</button></div>
   </div>
 </div>
+
+<div class="sheet" id="cmpSheet" hidden role="dialog" aria-modal="true" aria-labelledby="cmpHead">
+  <div class="card wide">
+    <h2 id="cmpHead" tabindex="-1">住まいをくらべる</h2>
+    <p class="lead">団地もマンションも、同じ項目で並べてみましょう。3つまで選べます。</p>
+    <div id="cmpBody"></div>
+    <div class="fbtns"><button type="button" class="no" id="cmpClose">とじる</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -406,7 +448,7 @@ const P={
   ec:{cat:"mansion",name:"エクセレントシティ稲毛海岸駅前",short:"エクセレントシティ駅前",x:250,y:444,
      info:[["所在地","美浜区高洲3丁目"],["駅まで","稲毛海岸駅 徒歩3分"],["建物","2018年12月築・13階建・112戸"]],src:["ecRehouse"]},
   gran:{cat:"mansion",name:"エクセレントシティ稲毛海岸 THE STATION GRAN",short:"STATION GRAN（新築）",x:70,y:508,
-     info:[["所在地","美浜区高洲3丁目"],["駅まで","稲毛海岸駅 徒歩3分"],["規模","263戸・1LDK〜4LDK（約38〜83㎡）"],["状況","新築。2026年8月中旬販売開始予定と掲載、引渡し2028年3月末予定"]],src:["granAthome"]},
+     info:[["所在地","美浜区高洲3丁目"],["駅まで","稲毛海岸駅 徒歩3分"],["規模","263戸・1LDK〜4LDK（約38〜83㎡）"],["状況","新築。引渡し2028年3月末予定と掲載（販売状況は公式サイトで確認）"]],src:["granAthome"]},
   plaza:{cat:"mansion",name:"稲毛海岸駅前プラザ",short:"駅前プラザ",x:262,y:386,
      info:[["家賃","91,400〜165,100円／月（共益費4,000円・4,200円）※D班メモ"],["駅まで","稲毛海岸駅 徒歩7〜8分"]],src:["memo"]},
   ct:{cat:"mansion",name:"シティテラス稲毛海岸",short:"シティテラス",x:84,y:330,
@@ -439,7 +481,8 @@ const SUPPORT={
     {h:"千葉市 団地住替え支援事業",tag:"最大30万円",pts:[
       "子育て世帯・新婚世帯・パートナーシップ宣誓をしたカップルが、市内の「高経年住宅団地」に新しく引っ越すと対象",
       "中古住宅の購入費や家賃、引越し費用、リフォーム費用を補助。最大30万円（結婚・宣誓のとき2人とも29歳以下なら最大60万円）",
-      "令和8年度の受付は2026年6月1日〜2027年2月28日。予算に達した時点で終了",
+      "令和8年度：子育て世帯・新婚世帯（夫婦の所得500万円以上）・パートナーシップ宣誓のカップルの区分は「受付は終了しました」と市のページに掲載（2026年12月1日現在）。来年度の募集は市のページで確認",
+      "夫婦の所得500万円未満の新婚世帯の区分は、受付が続いている（令和9年3月31日必着）",
       "2年以上住むことを誓約。対象かどうかは市の「高経年住宅団地一覧」の住所で決まる（建物の種類や築年数は問わない）",
       "対象世帯はフラット35（地域連携型）の金利引下げを使える可能性あり"],src:["sumikae","sumikaeKids","leaflet"]},
     {h:"UR 子育て・若者夫婦世帯の申込優先受付",tag:"UR賃貸",pts:[
@@ -465,6 +508,29 @@ const SUPPORT={
       "稲毛海岸三丁目団地の「いきいきサロン」（毎月第2水曜 10〜12時、談話室）や散歩クラブ"],src:["inageArea"]}]}
 };
 const STATION=[174,418];
+// ---------- 住まいをくらべる ----------
+// 団地とマンションを同じ項目で並べる（第10回評価会「団地を推しすぎ」「共通の比較項目」への対応）
+// 値は各住宅の「くわしく・出典」と同じ出典から。memo:true は D班の調査メモで、公式サイトで要確認
+const CMP_ROWS=[["kind","種類"],["cost","家賃・価格の例"],["monthly","月々の管理費など"],["walk","駅まで"],["size","広さ"],["bldg","建物"]];
+const CMP={
+  A:{kind:"UR賃貸（団地）",cost:{t:"家賃 47,000〜88,300円／月",memo:true},monthly:"共益費 2,200円",walk:"徒歩3分",bldg:"団地内に保育園・コンビニ（ウェルキャビン稲毛海岸）"},
+  B:{kind:"分譲（団地・中古）",cost:"2LDK 670万〜680万円（売出例）",monthly:"約17,600円（2LDK 62.98㎡の例）",walk:"徒歩12分前後",size:"約48〜66㎡",bldg:"1968年入居・27棟768戸"},
+  C:{kind:"分譲（団地・中古）",cost:"2LDK 1,288万円（リフォーム済みの売出例）",monthly:"約18,550円（2LDK 48.93㎡の例）",walk:"徒歩6〜8分",size:"48.9㎡（売出例）",bldg:"1976年築・5階建・550戸"},
+  D:{kind:"UR賃貸（団地）",cost:{t:"家賃 40,800〜85,100円／月",memo:true},monthly:"共益費 2,900〜3,900円",walk:"徒歩6〜20分（棟による）"},
+  ec:{kind:"マンション（分譲）",walk:"徒歩3分",bldg:"2018年築・13階建・112戸"},
+  gran:{kind:"マンション（新築分譲）",walk:"徒歩3分",size:"約38〜83㎡",bldg:"263戸・2028年3月末引渡し予定"},
+  plaza:{kind:"マンション（賃貸）",cost:{t:"家賃 91,400〜165,100円／月",memo:true},monthly:"共益費 4,000円・4,200円",walk:"徒歩7〜8分"},
+  ct:{kind:"マンション（新築分譲）",cost:"5,090万〜5,690万円",walk:"徒歩6分",size:"約64〜67㎡",bldg:"2023年築・10階建・302戸"},
+  bay:{kind:"マンション",walk:"徒歩6分",bldg:"2000年築"}
+};
+// 地図上で近い施設（手描き地図の位置から計算した目安）
+const NEAR={park:["sports","inagishi","takasu"],school:["inahama","dai4","dai3"],shop:["aeon","pia"]};
+const NEARNAME={park:"公園",school:"学校",shop:"買い物"};
+function nearest(id,keys){const p=P[id];let best=null,bd=1e9;keys.forEach(k=>{const q=P[k],d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=k}});return best}
+let cmp=[];
+try{cmp=JSON.parse(localStorage.getItem("danchi-osanpo-compare")||"[]").filter(id=>CMP[id]).slice(0,3)}catch(e){}
+const saveCmp=()=>{try{localStorage.setItem("danchi-osanpo-compare",JSON.stringify(cmp))}catch(e){}};
+const SCALE=`<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0Zm14 0-3 6a3 3 0 0 0 6 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 const COURSES={
   north:{name:"北コース",sub:"団地A・B・C、公園、学校",stops:["A","sports","inagishi","B","inahama","dai4","C"]},
   south:{name:"南コース",sub:"団地D、高洲公園、小学校",stops:["aeon","takasu","D","dai3"]}
@@ -588,6 +654,7 @@ function placeHTML(id){
       <button class="act" data-tomap="${id}">${pinSVG(c,11)} 地図で見る</button>
       <button class="act" data-like="${id}" aria-pressed="${liked}">${liked?"♥":"♡"} 気になる</button>
       ${hasMore&&!open?`<button class="act" data-more="${id}" aria-expanded="false" aria-controls="more-${id}">くわしく・出典</button>`:""}
+      ${CMP[id]?`<button class="act" data-cmp="${id}" aria-pressed="${cmp.includes(id)}">${SCALE} ${cmp.includes(id)?"くらべる中":"くらべる"}</button>`:""}
       <span class="mslot" data-minna-slot="${id}"></span>
     </div>`;
   if(hasMore){
@@ -599,7 +666,7 @@ function placeHTML(id){
 function supportHTML(){
   const side=sd=>`<div class="leaf sup"><h2 class="sec">${sd.title}</h2>${sd.cards.map(cd=>`<section class="scard"><h3>${esc(cd.h)}<span class="tg">${esc(cd.tag)}</span></h3>
     <ul class="pts">${cd.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${srcList(cd.src)}</section>`).join("")}
-    ${sd===SUPPORT.right?`<p class="asof">2026年11月27日にWebで調べた内容です。申し込みや参加の前に、各出典で最新情報を確認してください。</p>`:""}</div>`;
+    ${sd===SUPPORT.right?`<p class="asof">2026年11月27日にWebで調べた内容です（住替え支援の受付状況は12月11日に確認）。申し込みや参加の前に、各出典で最新情報を確認してください。</p>`:""}</div>`;
   return `<div class="leaves two">${side(SUPPORT.left)}${side(SUPPORT.right)}</div>`;
 }
 function mapHTML(){
@@ -751,7 +818,7 @@ function build(){
   $("#tabs").innerHTML=SPREADS.map((s,i)=>s.tab?`<button class="tab" data-go="${i}">${pinSVG(COL[s.tabCat],12)}${s.tab}</button>`:"").join("");
   $("#dots").innerHTML=SPREADS.map(()=>"<span></span>").join("");
   bind();
-  drawLegend(); drawMapPins(); showPop(); applyZoom(); renderRoutes(); drawRoute(false); updateLikeCount(); refreshPlaceCounts();
+  drawLegend(); drawMapPins(); showPop(); applyZoom(); renderRoutes(); drawRoute(false); updateLikeCount(); refreshPlaceCounts(); refreshCmp();
 }
 function bind(){
   $("#tabs").querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(+t.dataset.go));
@@ -765,6 +832,8 @@ function bind(){
   $("#sp-minna").onclick=onMinnaClick;
   // 場所ページの「みんなの写真」ボタン（投稿数で中身が変わるので委譲で受ける）
   $("#pages").addEventListener("click",e=>{
+    const c=e.target.closest("[data-cmp]");
+    if(c){ if(toggleCmp(c.dataset.cmp)&&cmp.includes(c.dataset.cmp)) toast(`くらべるに追加しました（${cmp.length}/3）`); return; }
     const b=e.target.closest("[data-minna],[data-minnapost]"); if(!b) return;
     if(b.dataset.minna){mPlace=b.dataset.minna;mFav=false;mPick=false;openMinna()}
     else openPost(b.dataset.minnapost);
@@ -779,6 +848,48 @@ function toggleLike(id){
   renderEnd();
   updateLikeCount();
 }
+// ---------- 住まいをくらべる：表示と操作 ----------
+let toastT=null;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},2200)}
+function toggleCmp(id){
+  if(cmp.includes(id)) cmp=cmp.filter(x=>x!==id);
+  else if(cmp.length>=3){toast("くらべられるのは3つまでです");return false}
+  else cmp=cmp.concat(id);
+  saveCmp(); refreshCmp(); return true;
+}
+function refreshCmp(){
+  document.querySelectorAll("[data-cmp]").forEach(b=>{const on=cmp.includes(b.dataset.cmp);b.setAttribute("aria-pressed",on);b.innerHTML=`${SCALE} ${on?"くらべる中":"くらべる"}`});
+  const b=$("#cmpBtn"); b.innerHTML=`${SCALE} くらべる${cmp.length?" "+cmp.length:""}`; b.classList.toggle("on",cmp.length>0);
+  b.setAttribute("aria-label",`住まいをくらべる（${cmp.length}件えらんでいます）`);
+  if(!$("#cmpSheet").hidden) renderCmp();
+}
+const cmpVal=v=>!v?`<span class="none">—</span>`:typeof v==="string"?esc(v):`${esc(v.t)}${v.memo?`<span class="memo">※D班メモ（要確認）</span>`:""}`;
+function renderCmp(){
+  const chip=id=>`<button class="seg" data-cmptoggle="${id}" aria-pressed="${cmp.includes(id)}">${P[id].letter?P[id].letter+" ":""}${esc(P[id].short||P[id].name)}</button>`;
+  const ids=Object.keys(CMP);
+  let h=`<div class="cmpsel"><div class="grp"><span class="gl">団地</span>${ids.filter(i=>P[i].cat==="danchi").map(chip).join("")}</div>
+    <div class="grp"><span class="gl">マンション</span>${ids.filter(i=>P[i].cat==="mansion").map(chip).join("")}</div></div>`;
+  if(!cmp.length){ $("#cmpBody").innerHTML=h+`<p class="empty">上のボタンか、各住宅のページの「くらべる」で選んでください。</p>`; return; }
+  const head=id=>{const p=P[id];return `<td><div class="cmphead">${p.photos?`<img src="${img(p.photos[0])}" alt="">`:`<span class="noimg">${bldg(COL[p.cat])}</span>`}
+    <small style="color:${COL[p.cat]}">${CATNAME[p.cat]}${p.letter?" "+p.letter:""}</small><b>${esc(p.name)}</b><button class="rm" data-cmptoggle="${id}">はずす</button></div></td>`};
+  h+=`<div class="cmpscroll"><table class="cmptbl"><thead><tr><th scope="row"><span class="sr">住まい</span></th>${cmp.map(head).join("")}</tr></thead><tbody>
+    ${CMP_ROWS.map(([k,l])=>`<tr><th scope="row">${l}</th>${cmp.map(id=>`<td>${cmpVal(CMP[id][k])}</td>`).join("")}</tr>`).join("")}
+    <tr><th scope="row">近くの施設<br><span style="font-weight:400">（地図上の目安）</span></th>${cmp.map(id=>`<td>${Object.keys(NEAR).map(c=>`${NEARNAME[c]}：${esc(P[nearest(id,NEAR[c])].name.replace("千葉市立",""))}`).join("<br>")}</td>`).join("")}</tr>
+    <tr><th scope="row"></th>${cmp.map(id=>`<td><button class="cmpgo" data-cmpgo="${id}">くわしく ›</button></td>`).join("")}</tr>
+  </tbody></table></div>
+  <p class="cmpnote">金額は掲載時点の例です。空き状況や条件で変わります。「—」は調べられていない項目です。出典は各住宅の「くわしく・出典」にあります。</p>`;
+  $("#cmpBody").innerHTML=h;
+}
+function openCmp(){renderCmp();openSheet("#cmpSheet");$("#cmpSheet .card").scrollTop=0;$("#cmpHead").focus({preventScroll:true})}
+$("#cmpBtn").onclick=openCmp;
+$("#cmpClose").onclick=()=>closeSheet("#cmpSheet");
+$("#cmpSheet").addEventListener("click",e=>{
+  if(e.target.id==="cmpSheet"){closeSheet("#cmpSheet");return}
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.cmptoggle){toggleCmp(b.dataset.cmptoggle)}
+  else if(b.dataset.cmpgo){const id=b.dataset.cmpgo;closeSheet("#cmpSheet");goPlace(id);const m=$("#more-"+id),t=document.querySelector(`[data-more="${id}"]`);if(m&&m.hidden){m.hidden=false;if(t)t.setAttribute("aria-expanded","true")}}
+});
+
 function renderEnd(){$("#sp-end").innerHTML=endHTML()}
 function onEndClick(e){
   const b=e.target.closest("button"); if(!b) return;
@@ -893,7 +1004,7 @@ $("#prev").onclick=()=>go(cur-1);
 $("#next").onclick=()=>go(cur+1);
 document.addEventListener("keydown",e=>{
   if(!$("#lb").hidden){ if(e.key==="Escape")closeLB(); if(e.key==="ArrowRight")stepLB(1); if(e.key==="ArrowLeft")stepLB(-1); return; }
-  for(const id of ["#postSheet","#stSheet"]){ if(!$(id).hidden){ if(e.key==="Escape")closeSheet(id); return; } }
+  for(const id of ["#postSheet","#stSheet","#cmpSheet"]){ if(!$(id).hidden){ if(e.key==="Escape")closeSheet(id); return; } }
   if(e.target.closest&&e.target.closest("input,textarea,select"))return;
   if(e.key==="ArrowRight")go(cur+1); if(e.key==="ArrowLeft")go(cur-1);
 });
