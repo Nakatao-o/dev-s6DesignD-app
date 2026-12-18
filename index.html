@@ -920,7 +920,7 @@ function build(){
 }
 function bind(){
   $("#tabs").querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(+t.dataset.go));
-  $("#cover").onclick=e=>{if(!e.target.closest("#stationBtn,#installBtn"))go(1)};
+  $("#cover").onclick=e=>{if(!e.target.closest("#stationBtn,#installBtn")){go(entryPage);entryPage=1}};
   $("#installBtn").onclick=installApp; $("#installBtn").hidden=!installPrompt;
   $("#stationBtn").onclick=openStations;
   document.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>{const p=P[b.dataset.lb];openLB(p.photos.map(k=>({src:img(k),cap:p.name})),+b.dataset.i)});
@@ -1126,7 +1126,7 @@ function go(i,fromHash){
   $("#prev").disabled=i===0; $("#next").disabled=i===SPREADS.length-1;
   const h="#"+SPREADS[i].id; if(!fromHash && location.hash!==h) history.replaceState(null,"",h);
   if(lastScreen!==SPREADS[i].id){
-    track("page_view",{page_title:screenName(i),page_location:location.origin+location.pathname+h,page_referrer:lastScreen?location.origin+location.pathname+"#"+lastScreen:document.referrer,from_screen:lastScreen||"(入口)"});
+    track("page_view",{page_title:screenName(i),page_location:location.origin+location.pathname+h,page_referrer:lastScreen?location.origin+location.pathname+"#"+lastScreen:document.referrer,from_screen:lastScreen||"(入口)",entry_hash:lastScreen?undefined:(entryHash||"(なし)")});
     lastScreen=SPREADS[i].id;
   }
 }
@@ -1166,7 +1166,9 @@ document.addEventListener("click",e=>{
 },true);
 build();
 fillPlaceSelect();
-const start=()=>{const h=location.hash.slice(1);const i=SPREADS.findIndex(s=>s.id===h);go(i>=0?i:0,true)};
+// 開いたときはいつも表紙から。#cd などのリンクで来たときは、表紙をタップするとそのページへ進む
+let entryPage=1, entryHash="";
+const start=()=>{const h=location.hash.slice(1);const i=SPREADS.findIndex(s=>s.id===h);if(i>0){entryPage=i;entryHash=h}go(0,true);if(location.hash)history.replaceState(null,"",location.pathname+location.search)};
 window.addEventListener("hashchange",()=>{const i=SPREADS.findIndex(s=>s.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i,true)});
 start();
 })();
