@@ -1,6 +1,6 @@
 // 団地おさんぽマップ：オフラインでも開けるようにするための Service Worker
 // 中身を更新したら VERSION を上げる（古いキャッシュが消えて、新しい版が使われる）
-const VERSION = "osanpo-v1";
+const VERSION = "osanpo-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
