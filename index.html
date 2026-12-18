@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>団地おさんぽマップ</title>
+<meta name="description" content="稲毛海岸駅のまわりの団地とまちを、歩いて知るためのマップ">
+<meta name="theme-color" content="#d9dedb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="おさんぽマップ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -211,6 +217,8 @@ img{display:block;max-width:100%}
 /* cover: 駅をえらぶ */
 .cvfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
 .cover .other{margin-top:8px;font-size:13px;font-weight:700;color:var(--muted);border:1.5px solid #cdd3d0;border-radius:999px;padding:4px 12px;background:#fff}
+.cover .installbtn{color:var(--red);border-color:#f2c3ca;display:block}
+.cover .installbtn[hidden]{display:none}
 
 /* みんなのおさんぽ */
 .minna{gap:14px}
@@ -789,7 +797,7 @@ function coverHTML(){
   // 表紙のどこを押してもひらける（マウス用）。キーボード・読み上げでは「ひらく」「ほかの駅」の2つのボタンを使う
   return `<div class="cover" id="cover">
     <h1><span>団地</span><span>おさ<svg class="walker" viewBox="0 0 40 40" aria-hidden="true"><circle cx="21" cy="7" r="4.5" fill="none" stroke="var(--red)" stroke-width="2.6"/><path d="M20 13 L17 25 L11 35 M17 25 L25 34 M19 16 L11 21 M20 16 L28 20" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ぽ</span><span>マップ</span></h1>
-    <div class="cvfoot"><div><p class="place">稲毛海岸駅のまわり</p><button class="other" id="stationBtn">ほかの駅の団地マップ ›</button></div><button class="open" id="coverOpen">ひらく ›</button></div></div>`;
+    <div class="cvfoot"><div><p class="place">稲毛海岸駅のまわり</p><button class="other" id="stationBtn">ほかの駅の団地マップ ›</button><button class="other installbtn" id="installBtn" hidden>＋ アプリとして追加</button></div><button class="open" id="coverOpen">ひらく ›</button></div></div>`;
 }
 function endHTML(){
   const items=likes.filter(id=>P[id]);
@@ -859,7 +867,8 @@ function build(){
 }
 function bind(){
   $("#tabs").querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(+t.dataset.go));
-  $("#cover").onclick=e=>{if(!e.target.closest("#stationBtn"))go(1)};
+  $("#cover").onclick=e=>{if(!e.target.closest("#stationBtn,#installBtn"))go(1)};
+  $("#installBtn").onclick=installApp; $("#installBtn").hidden=!installPrompt;
   $("#stationBtn").onclick=openStations;
   document.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>{const p=P[b.dataset.lb];openLB(p.photos.map(k=>({src:img(k),cap:p.name})),+b.dataset.i)});
   document.querySelectorAll("[data-tomap]").forEach(b=>b.onclick=()=>{mapSel=b.dataset.tomap;layers[P[mapSel].cat]=1;drawLegend();drawMapPins();showPop();go(1)});
@@ -1092,6 +1101,14 @@ const start=()=>{const h=location.hash.slice(1);const i=SPREADS.findIndex(s=>s.i
 window.addEventListener("hashchange",()=>{const i=SPREADS.findIndex(s=>s.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i,true)});
 start();
 })();
+
+// ---------- アプリとして使う（PWA） ----------
+// Android の Chrome では「ホーム画面に追加／アプリをインストール」ができる。表紙のボタンはインストールできるときだけ出る
+var installPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
+window.addEventListener("appinstalled",()=>{installPrompt=null;const b=document.getElementById("installBtn");if(b)b.hidden=true;try{toast("ホーム画面に追加しました")}catch(err){}});
+async function installApp(){if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;const b=document.getElementById("installBtn");if(b)b.hidden=true}
+if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})})}
 </script>
 </body>
 </html>

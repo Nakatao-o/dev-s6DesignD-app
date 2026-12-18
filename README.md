@@ -19,6 +19,20 @@
 
 GitHub Pages（Settings → Pages → Branch: `main` / `(root)`）で公開すると、ブラウザから閲覧できます。
 
+## スマホにアプリとして入れる（Android）
+
+PWA（ホーム画面に追加できるWebアプリ）に対応しています。
+
+1. Android の Chrome で公開ページ（https://nakatao-o.github.io/dev-s6DesignD-app/）を開く
+2. 表紙の「＋ アプリとして追加」を押す（出ないときは Chrome のメニュー › 「アプリをインストール」または「ホーム画面に追加」）
+3. ホーム画面のアイコンから、アプリのように全画面で開ける。一度開いたページと写真は、電波がなくても見られる
+
+iPhone の場合は Safari の共有ボタン › 「ホーム画面に追加」。
+
+- `manifest.webmanifest` … アプリ名・アイコン・色の設定
+- `sw.js` … オフライン用のキャッシュ。サイトを更新したときは中の `VERSION` を上げる
+- `icons/` … アプリのアイコン
+
 ## 手元での確認
 
 `index.html` を直接開くより、ローカルサーバーで開くほうが確実です。
