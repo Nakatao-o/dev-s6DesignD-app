@@ -335,7 +335,10 @@ img{display:block;max-width:100%}
 .likelist .rmlk{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .tomapall{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border:1.5px solid #f2c3ca;color:var(--red);border-radius:999px;padding:5px 12px;background:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:400px){ .dots{display:none} .turn .tw{display:none} .turn{padding:8px 14px} .foot{gap:6px} }
+.turn{white-space:nowrap;flex-shrink:0}
+.dots{min-width:0;overflow:hidden}
+/* Galaxy S10 など幅412px前後のスマホも含める */
+@media (max-width:480px){ .dots{display:none} .turn .tw{display:none} .turn{padding:8px 14px} .foot{gap:6px} }
 @media (max-width:520px){ .cmptbl{font-size:12px} .cmptbl td{width:122px;min-width:122px;max-width:122px} .cmptbl th,.cmptbl td{padding:7px 6px} .cmphead img,.cmphead .noimg{height:64px} .cmphead b{font-size:14px} }
 
 @media (max-width:520px){
