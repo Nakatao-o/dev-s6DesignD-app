@@ -384,6 +384,31 @@ img{display:block;max-width:100%}
   body{font-size:16px}
 }
 </style>
+<script>
+// ---------- アクセス解析（Google アナリティクス 4） ----------
+// GA_ID に測定ID（G-から始まる）を入れると計測が始まる。空のままなら何も送らない
+// 見られるもの：アクセス数・どの画面を見たか（表紙→地図→CD団地…の遷移）・どのボタンをタップしたか
+// 自分たちの端末を数えないとき：URLの最後に ?notrack をつけて1回開く（元に戻すときは ?track）
+var GA_ID="";
+var trackLog=[];
+(function(){
+  var q=new URLSearchParams(location.search);
+  try{if(q.has("notrack"))localStorage.setItem("osanpo-notrack","1");if(q.has("track"))localStorage.removeItem("osanpo-notrack")}catch(e){}
+  var off=false;try{off=localStorage.getItem("osanpo-notrack")==="1"}catch(e){}
+  var local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==="file:";
+  window.trackOn=!!GA_ID&&!off&&!local&&!q.has("staff");
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments)};
+  if(!window.trackOn)return;
+  var sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(sc);
+  gtag("js",new Date());
+  gtag("config",GA_ID,{send_page_view:false});
+})();
+function track(name,params){
+  trackLog.push([name,params||{}]);
+  if(window.trackOn)try{gtag("event",name,params||{})}catch(e){}
+}
+</script>
 </head>
 <body>
 <div class="app">
@@ -837,6 +862,7 @@ function endHTML(){
     ${favs.length?`<ul class="favgrid">${favs.map((p,i)=>`<li><button data-favview="${i}" aria-label="${esc(p.title)}を大きく見る"><img src="${esc(p.src)}" alt="" loading="lazy"></button></li>`).join("")}</ul>`
       :`<p class="empty">「みんなのおさんぽ」で☆をつけた写真がここに並びます。</p>`}
     <p class="credit">千葉工業大学 情報デザイン応用論及び演習 D班</p>
+    <p class="credit" style="font-size:11px;opacity:.8">使われ方を知るため Google アナリティクスで見た画面と押したボタンを数えています（名前などは集めていません）。</p>
   </div></div>`;
 }
 function postCard(p){
@@ -921,6 +947,7 @@ function toggleLike(id,quiet){
   document.querySelectorAll(`[data-like="${id}"]`).forEach(b=>{b.setAttribute("aria-pressed",on);b.innerHTML=(on?"♥":"♡")+" 気になる"});
   renderEnd(); updateLikeCount(); drawLegend(); drawMapPins(); showPop();
   if(!$("#likeSheet").hidden) renderLikes();
+  if(on) track("like_add",{place:id,place_name:P[id]?P[id].name:id});
   if(quiet) return;
   if(on){toast(`♥ 気になるに追加しました（${likes.length}件）`,{label:"見る",fn:openLikes});const b=$("#likeCount");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
   else toast("気になるから外しました");
@@ -952,7 +979,7 @@ function toast(msg,act){
 function toggleCmp(id){
   if(cmp.includes(id)) cmp=cmp.filter(x=>x!==id);
   else if(cmp.length>=3){toast("くらべられるのは3つまでです");return false}
-  else cmp=cmp.concat(id);
+  else {cmp=cmp.concat(id);track("compare_add",{place:id})}
   saveCmp(); refreshCmp(); return true;
 }
 function refreshCmp(){
@@ -1069,6 +1096,7 @@ $("#postForm").addEventListener("submit",e=>{
     likes:0,liked:false,fav:false,picked:false,hidden:false,mine:true,sample:false,at:Date.now()};
   $("#fSubmit").disabled=true;
   if(!change(()=>{posts.unshift(post)})){$("#fSubmit").disabled=false;return}
+  track("post_submit",{place:post.place||"(なし)"});
   mFresh=post.id; mSort="new"; mFav=false; mPick=false; if(mPlace&&mPlace!==post.place) mPlace=null;
   closeSheet("#postSheet"); openMinna();
 });
@@ -1097,7 +1125,13 @@ function go(i,fromHash){
   document.querySelectorAll("#dots span").forEach((d,k)=>d.classList.toggle("on",k===i));
   $("#prev").disabled=i===0; $("#next").disabled=i===SPREADS.length-1;
   const h="#"+SPREADS[i].id; if(!fromHash && location.hash!==h) history.replaceState(null,"",h);
+  if(lastScreen!==SPREADS[i].id){
+    track("page_view",{page_title:screenName(i),page_location:location.origin+location.pathname+h,page_referrer:lastScreen?location.origin+location.pathname+"#"+lastScreen:document.referrer,from_screen:lastScreen||"(入口)"});
+    lastScreen=SPREADS[i].id;
+  }
 }
+let lastScreen=null;
+function screenName(i){const s=SPREADS[i];return s.tab||({cover:"表紙",end:"うらびょうし"})[s.id]||s.id}
 $("#prev").onclick=()=>go(cur-1);
 $("#next").onclick=()=>go(cur+1);
 document.addEventListener("keydown",e=>{
@@ -1122,6 +1156,14 @@ function closeLB(){$("#lb").hidden=true;if(lbReturn&&lbReturn.isConnected)lbRetu
 $("#lbClose").onclick=closeLB; $("#lbPrev").onclick=()=>stepLB(-1); $("#lbNext").onclick=()=>stepLB(1);
 $("#lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLB()});
 
+document.addEventListener("click",e=>{
+  const el=e.target.closest("button,a,[role=button],#map .ar,.cover");if(!el)return;
+  let name=el.id||"";
+  if(!name){const d=el.dataset;const k=["go","like","tomap","layer","course","stop","stamp","goplace","lb","more","cmp","stgo"].find(k=>k in d);if(k)name=k+":"+d[k]}
+  if(!name&&el.matches("#map .ar"))name="pin:"+el.dataset.id;
+  const label=(el.getAttribute("aria-label")||el.textContent||"").replace(/\s+/g," ").trim().slice(0,30);
+  track("tap",{tap_target:name||label||el.tagName.toLowerCase(),tap_label:label,screen:SPREADS[cur]?SPREADS[cur].id:""});
+},true);
 build();
 fillPlaceSelect();
 const start=()=>{const h=location.hash.slice(1);const i=SPREADS.findIndex(s=>s.id===h);go(i>=0?i:0,true)};
@@ -1133,7 +1175,7 @@ start();
 // Android の Chrome では「ホーム画面に追加／アプリをインストール」ができる。表紙のボタンはインストールできるときだけ出る
 var installPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
-window.addEventListener("appinstalled",()=>{installPrompt=null;const b=document.getElementById("installBtn");if(b)b.hidden=true;try{toast("ホーム画面に追加しました")}catch(err){}});
+window.addEventListener("appinstalled",()=>{track("app_install");installPrompt=null;const b=document.getElementById("installBtn");if(b)b.hidden=true;try{toast("ホーム画面に追加しました")}catch(err){}});
 async function installApp(){if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;const b=document.getElementById("installBtn");if(b)b.hidden=true}
 if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})})}
 </script>
